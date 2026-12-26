@@ -101,7 +101,7 @@
     0% { opacity: 0; transform: translate3d(0,24px,0) scale(0.95); filter: blur(10px); }
     100% { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
   }
-  #screen-dashboard { justify-content: flex-start; padding: 18px 16px 40px; }
+  #screen-main { justify-content: flex-start; padding: 20px 16px 40px; }
 
   .container { width: 100%; max-width: 480px; margin: 0 auto; position: relative; z-index: 2; }
   .glass-panel {
@@ -138,52 +138,125 @@
   h1.title { font-size: 25px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.4px; }
   p.desc { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0 0 18px; }
 
-  .input-glass { width: 100%; padding: 15px 16px; font-size: 16px; color: var(--navy); background: rgba(255,255,255,0.84); border: 1.5px solid rgba(8,197,229,0.35); border-radius: 16px; outline: none; }
-  .input-glass:focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(8,197,229,0.18); }
-  .field-err { color: #D93025; font-size: 12px; min-height: 18px; margin: 6px 2px 10px; font-weight: 600; }
-
   .btn { width: 100%; border: none; border-radius: 20px; padding: 16px 20px; font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; transition: transform 0.24s var(--spring); }
   .btn:active { transform: scale(0.955); }
   .btn-primary { background: linear-gradient(135deg, var(--cyan) 0%, var(--turquoise) 100%); color: #FFFFFF; box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255,255,255,0.45); }
   .btn-glass { background: var(--glass-strong); color: var(--navy); border: 1px solid var(--glass-border); }
 
-  .fp-wrap-outer { width: 100%; max-width: 420px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .fp-stage { position: relative; width: 176px; height: 176px; margin: 6px auto 18px; display: flex; align-items: center; justify-content: center; }
+  /* Merged Fingerprint Center + Launching View */
+  .dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+  .gear-btn { width: 46px; height: 46px; border-radius: 16px; border: 1px solid var(--glass-border); background: var(--glass-strong); color: var(--navy); font-size: 19px; cursor: pointer; box-shadow: var(--shadow-glass); flex-shrink: 0; }
+
+  .fp-center-box {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 14px 8px 8px; min-height: 46vh;
+  }
+  .fp-stage { position: relative; width: 184px; height: 184px; margin: 12px auto 14px; display: flex; align-items: center; justify-content: center; }
   .fp-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
   .fp-track { fill: none; stroke: rgba(8,197,229,0.16); stroke-width: 6; }
   .fp-fill { fill: none; stroke: url(#fpGrad); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.08s linear; }
   .fp-sensor {
-    width: 134px; height: 134px; border-radius: 50%; border: 1.5px solid rgba(8,197,229,0.65);
+    width: 140px; height: 140px; border-radius: 50%; border: 1.5px solid rgba(8,197,229,0.65);
     background: rgba(255,255,255,0.72); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
     box-shadow: 0 0 0 9px rgba(8,197,229,0.1), 0 0 32px rgba(8,197,229,0.32), inset 0 1px 0 #FFFFFF;
     display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; overflow: hidden; user-select: none; touch-action: none; padding: 0;
+    transition: transform 0.2s var(--spring), box-shadow 0.2s ease;
   }
   .fp-sensor.holding { transform: scale(0.95); box-shadow: 0 0 0 14px rgba(0,224,198,0.18), 0 0 44px rgba(8,197,229,0.62); }
   .fp-top-laser { position: absolute; top: 10px; left: 14px; right: 14px; height: 4px; border-radius: 999px; background: linear-gradient(90deg, transparent, var(--cyan), #FFFFFF, var(--turquoise), transparent); box-shadow: 0 0 14px var(--cyan); opacity: 0.35; }
   .fp-sensor.holding .fp-top-laser { opacity: 1; height: 5px; animation: topLaserPulse 0.45s ease-in-out infinite alternate; }
   @keyframes topLaserPulse { from { filter: brightness(1); transform: scaleX(0.94); } to { filter: brightness(1.45); transform: scaleX(1.04); } }
 
-  .fp-pct { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0 0 4px; }
-  .fp-status { font-size: 14px; font-weight: 700; color: #058CA4; min-height: 22px; margin: 0 0 10px; }
-  .fp-hint { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
-  .fp-note { font-size: 11px; color: var(--muted); padding: 9px 12px; margin: 6px 0 16px; line-height: 1.45; border-radius: 16px; }
+  .fp-pct { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0 0 4px; }
+  .fp-status { font-size: 14px; font-weight: 700; color: #058CA4; min-height: 20px; margin: 0 0 4px; }
+  .fp-warning {
+    font-size: 12px; font-weight: 700; color: #D93025;
+    min-height: 18px; margin: 2px 0 8px;
+    opacity: 0; transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .fp-warning.show { opacity: 1; transform: translateY(0); }
 
-  .dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-  .dash-biz { font-size: 16px; font-weight: 700; color: #058CA4; margin: 2px 0 0; }
-  .gear-btn { width: 46px; height: 46px; border-radius: 16px; border: 1px solid var(--glass-border); background: var(--glass-strong); color: var(--navy); font-size: 19px; cursor: pointer; box-shadow: var(--shadow-glass); flex-shrink: 0; }
-  .cta-box { margin: 14px 0 18px; }
-  .btn-hero { padding: 20px 22px; font-size: 18px; font-weight: 800; letter-spacing: 0.6px; border-radius: 24px; background: linear-gradient(135deg, #08C5E5 0%, #00DFC5 100%); color: #FFFFFF; box-shadow: 0 16px 36px rgba(8,197,229,0.42), inset 0 1px 0 rgba(255,255,255,0.5); }
-  .launch-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; min-height: 16px; }
-  .card-pad { padding: 18px 16px; margin-bottom: 14px; }
-  .card-title { font-size: 15px; font-weight: 800; margin: 0 0 10px; }
-  .feat-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 9px; }
+  /* Folding Note Accordion */
+  .fold-card {
+    margin-top: 12px;
+    border-radius: 26px;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease;
+  }
+  .fold-toggle {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    color: var(--navy);
+    font-family: inherit;
+    text-align: left;
+  }
+  .fold-toggle-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .fold-toggle-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .fold-chevron {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(8,197,229,0.14);
+    color: #058CA4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: transform 0.32s var(--spring);
+  }
+  .fold-card.open .fold-chevron {
+    transform: rotate(180deg);
+  }
+  .fold-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.38s var(--ease-ios);
+  }
+  .fold-card.open .fold-content {
+    grid-template-rows: 1fr;
+  }
+  .fold-inner {
+    overflow: hidden;
+  }
+  .fold-body {
+    padding: 0 16px 18px;
+    display: grid;
+    gap: 12px;
+  }
+  .fp-note-box {
+    font-size: 11.5px; color: var(--muted); padding: 11px 13px;
+    line-height: 1.48; border-radius: 16px;
+    background: rgba(255,255,255,0.68); border: 1px solid rgba(255,255,255,0.9);
+  }
+
+  .card-pad { padding: 16px 14px; margin: 0; border-radius: 22px; background: rgba(255,255,255,0.62); border: 1px solid rgba(255,255,255,0.88); }
+  .card-title { font-size: 14.5px; font-weight: 800; margin: 0 0 8px; }
+  .feat-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
   .feat-list li { display: flex; gap: 10px; font-size: 13px; line-height: 1.45; }
   .chk { width: 18px; height: 18px; border-radius: 50%; background: rgba(8,197,229,0.16); color: #058CA4; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; flex-shrink: 0; }
-  .steps { display: grid; gap: 10px; }
-  .step { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 16px; background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.9); }
-  .step-n { width: 30px; height: 30px; border-radius: 11px; background: linear-gradient(135deg, var(--cyan), var(--turquoise)); color: #FFFFFF; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .step-t { font-size: 13px; font-weight: 600; }
-  .footer { text-align: center; padding: 16px 8px 6px; }
+  .steps { display: grid; gap: 9px; }
+  .step { display: flex; align-items: center; gap: 11px; padding: 10px 11px; border-radius: 15px; background: rgba(255,255,255,0.78); border: 1px solid rgba(255,255,255,0.92); }
+  .step-n { width: 28px; height: 28px; border-radius: 10px; background: linear-gradient(135deg, var(--cyan), var(--turquoise)); color: #FFFFFF; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-t { font-size: 12.5px; font-weight: 600; }
+  .footer { text-align: center; padding: 16px 8px 4px; }
   .footer-b { font-size: 13px; font-weight: 800; letter-spacing: 1.6px; }
   .footer-t { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
@@ -244,104 +317,85 @@
   </div>
 </section>
 
-<!-- 2. REGISTRATION -->
-<section id="screen-register" class="screen" aria-label="Business Registration">
-  <div class="container">
-    <div class="glass-panel card-pad" style="padding:26px 20px;">
-      <div class="pill"><span class="pill-dot"></span> Kasuu Network</div>
-      <h1 class="title">Welcome to Kasuu Network</h1>
-      <p class="desc">Let's prepare your business environment. What should we call your business?</p>
-      <label for="reg-name" style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;">Business Name</label>
-      <input id="reg-name" class="input-glass" type="text" maxlength="60" placeholder="Enter Your Business Name" autocomplete="organization">
-      <div id="reg-err" class="field-err" role="alert"></div>
-      <button id="btn-reg-next" class="btn btn-primary" type="button">Continue →</button>
-    </div>
-  </div>
-</section>
-
-<!-- 3. FINGERPRINT SCAN -->
-<section id="screen-security" class="screen" aria-label="Security Verification">
-  <div class="fp-wrap-outer">
-    <div class="pill"><span class="pill-dot"></span> Security Initialization</div>
-    <h1 class="title">Secure Your Business</h1>
-    <p class="desc" style="margin-bottom:10px;">Press and hold the fingerprint sensor until scanning reaches 100%.</p>
-
-    <div class="fp-stage">
-      <svg class="fp-svg" viewBox="0 0 168 168" aria-hidden="true">
-        <defs>
-          <linearGradient id="fpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#08C5E5"/><stop offset="100%" stop-color="#00E0C6"/>
-          </linearGradient>
-        </defs>
-        <circle class="fp-track" cx="84" cy="84" r="77"></circle>
-        <circle id="fp-ring" class="fp-fill" cx="84" cy="84" r="77"></circle>
-      </svg>
-      <button id="fp-btn" class="fp-sensor" type="button" aria-label="Press and hold fingerprint sensor">
-        <div class="fp-top-laser"></div>
-        <svg width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="#079BB5" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-          <path d="M16 29c0-9 7-16 16-16s16 7 16 16"/><path d="M21 31c0-6 5-11 11-11s11 5 11 11c0 9-3 16-6 21"/>
-          <path d="M26 32c0-3.5 2.7-6.2 6-6.2s6 2.7 6 6.2c0 8-2.5 14.5-7 20"/><path d="M32 31c0 7-1.5 13-4.5 18"/>
-          <path d="M16 35c0 6 1.5 11 4 15"/><path d="M48 34c0 6-1.5 11-4 15"/><path d="M12 27c1-11 9.5-19 20-19s19 8 20 19"/>
-        </svg>
-      </button>
-    </div>
-
-    <div id="fp-pct" class="fp-pct">0%</div>
-    <div id="fp-status" class="fp-status">Hold sensor to scan</div>
-    <div id="fp-hint" class="fp-hint">Keep holding — releasing early pauses the scan.</div>
-    <div class="glass-panel fp-note">“Please ensure that you are authorized to access the business or are an employee or owner of the business. Attempting to access business transaction records without proper legal authorization may be considered an attempted act of fraud or theft.”
-</div>
-    <button id="btn-open-kasuu" class="btn btn-primary" type="button" style="display:none;max-width:340px;">OPEN KASUU →</button>
-  </div>
-</section>
-
-<!-- 4. DASHBOARD -->
-<section id="screen-dashboard" class="screen" aria-label="Kasuu Network Dashboard">
+<!-- 2. MERGED FINGERPRINT SCAN & LAUNCHER -->
+<section id="screen-main" class="screen" aria-label="Kasuu Network Security Launcher">
   <div class="container">
     <header class="dash-top">
       <div>
         <div class="pill" style="margin-bottom:6px;"><span class="pill-dot"></span> Kasuu Network</div>
-        <h1 class="title" style="font-size:23px;margin-bottom:2px;">Welcome to Kasuu Network</h1>
-        <div id="dash-biz" class="dash-biz">Your Business</div>
+        <h1 class="title" style="font-size:23px;margin-bottom:0;">Secure Business Launch</h1>
       </div>
       <button id="btn-open-settings" class="gear-btn" type="button" aria-label="Settings">⚙</button>
     </header>
 
-    <div class="cta-box">
-      <a
-        id="btn-start-recording"
-        class="btn btn-hero"
-        href="intent://beoneiii.github.io/kasuu-network/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fbeoneiii.github.io%2Fkasuu-network%2F;end"
-        data-fallback="https://beoneiii.github.io/kasuu-network/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span>START RECORDING</span><span>→</span>
-      </a>
-      <div id="launch-note" class="launch-note">Launches Chrome on Android (fallback: default browser).</div>
+    <div class="fp-center-box">
+      <p class="desc" style="margin-bottom:6px;max-width:320px;">Press and hold the fingerprint sensor to reach 100% and launch Kasuu.</p>
+
+      <div class="fp-stage">
+        <svg class="fp-svg" viewBox="0 0 168 168" aria-hidden="true">
+          <defs>
+            <linearGradient id="fpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#08C5E5"/><stop offset="100%" stop-color="#00E0C6"/>
+            </linearGradient>
+          </defs>
+          <circle class="fp-track" cx="84" cy="84" r="77"></circle>
+          <circle id="fp-ring" class="fp-fill" cx="84" cy="84" r="77"></circle>
+        </svg>
+        <button id="fp-btn" class="fp-sensor" type="button" aria-label="Press and hold fingerprint sensor to launch">
+          <div class="fp-top-laser"></div>
+          <svg width="68" height="68" viewBox="0 0 64 64" fill="none" stroke="#079BB5" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M16 29c0-9 7-16 16-16s16 7 16 16"/><path d="M21 31c0-6 5-11 11-11s11 5 11 11c0 9-3 16-6 21"/>
+            <path d="M26 32c0-3.5 2.7-6.2 6-6.2s6 2.7 6 6.2c0 8-2.5 14.5-7 20"/><path d="M32 31c0 7-1.5 13-4.5 18"/>
+            <path d="M16 35c0 6 1.5 11 4 15"/><path d="M48 34c0 6-1.5 11-4 15"/><path d="M12 27c1-11 9.5-19 20-19s19 8 20 19"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="fp-pct" class="fp-pct">0%</div>
+      <div id="fp-status" class="fp-status">Hold sensor to scan & launch</div>
+      <div id="fp-warning" class="fp-warning" role="alert">Scan released too early — reset to 0%. Keep holding.</div>
     </div>
 
-    <div class="glass-panel card-pad">
-      <h2 class="card-title">About Kasuu Network</h2>
-      <p style="font-size:13.5px;line-height:1.58;margin:0;">Kasuu Network is trying to bring your business to the easiest way of managing daily business records through simple transaction entry, automated record generation, financial analytics and organized business documentation.</p>
-      <ul class="feat-list">
-        <li><span class="chk">✓</span><span>Record daily business transactions without pen and paper.</span></li>
-        <li><span class="chk">✓</span><span>Register frequently sold items for faster entry.</span></li>
-        <li><span class="chk">✓</span><span>Automatically calculate daily sales totals.</span></li>
-        <li><span class="chk">✓</span><span>Organize business activities into date-based history files.</span></li>
-        <li><span class="chk">✓</span><span>Track transaction timestamps and editing activities.</span></li>
-        <li><span class="chk">✓</span><span>Generate professional financial reports.</span></li>
-        <li><span class="chk">✓</span><span>Export and share business records.</span></li>
-      </ul>
-    </div>
+    <!-- FOLDING NOTE UNDER SENSOR -->
+    <div id="fold-card" class="glass-panel fold-card">
+      <button id="fold-toggle" class="fold-toggle" type="button" aria-expanded="false" aria-controls="fold-content">
+        <div>
+          <div class="fold-toggle-title">Authorization Note & Kasuu Guide</div>
+          <div class="fold-toggle-sub">Tap to unfold and read details</div>
+        </div>
+        <span class="fold-chevron" aria-hidden="true">⌄</span>
+      </button>
 
-    <div class="glass-panel card-pad">
-      <h2 class="card-title">How to Use Kasuu</h2>
-      <div class="steps">
-        <div class="step"><div class="step-n">1</div><div class="step-t">Open the transaction application.</div></div>
-        <div class="step"><div class="step-n">2</div><div class="step-t">Create a new daily business record.</div></div>
-        <div class="step"><div class="step-n">3</div><div class="step-t">Select registered items or enter custom items and their amounts.</div></div>
-        <div class="step"><div class="step-n">4</div><div class="step-t">Save transactions and generate your daily financial report.</div></div>
+      <div id="fold-content" class="fold-content">
+        <div class="fold-inner">
+          <div class="fold-body">
+            <div class="fp-note-box">“Please ensure that you are authorized to access the business or are an employee or owner of the business. Attempting to access business transaction records without proper legal authorization may be considered an attempted act of fraud or theft.”</div>
+
+            <div class="card-pad">
+              <h2 class="card-title">About Kasuu Network</h2>
+              <p style="font-size:13px;line-height:1.55;margin:0;">Kasuu Network is trying to bring your business to the easiest way of managing daily business records through simple transaction entry, automated record generation, financial analytics and organized business documentation.</p>
+              <ul class="feat-list">
+                <li><span class="chk">✓</span><span>Record daily business transactions without pen and paper.</span></li>
+                <li><span class="chk">✓</span><span>Register frequently sold items for faster entry.</span></li>
+                <li><span class="chk">✓</span><span>Automatically calculate daily sales totals.</span></li>
+                <li><span class="chk">✓</span><span>Organize business activities into date-based history files.</span></li>
+                <li><span class="chk">✓</span><span>Track transaction timestamps and editing activities.</span></li>
+                <li><span class="chk">✓</span><span>Generate professional financial reports.</span></li>
+                <li><span class="chk">✓</span><span>Export and share business records.</span></li>
+              </ul>
+            </div>
+
+            <div class="card-pad">
+              <h2 class="card-title">How to Use Kasuu</h2>
+              <div class="steps">
+                <div class="step"><div class="step-n">1</div><div class="step-t">Open the transaction application.</div></div>
+                <div class="step"><div class="step-n">2</div><div class="step-t">Create a new daily business record.</div></div>
+                <div class="step"><div class="step-n">3</div><div class="step-t">Select registered items or enter custom items and their amounts.</div></div>
+                <div class="step"><div class="step-n">4</div><div class="step-t">Save transactions and generate your daily financial report.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -357,13 +411,9 @@
   <div class="glass-panel sheet">
     <div class="grabber"></div>
     <h2 id="sheet-title" class="title" style="font-size:20px;margin-bottom:4px;">Launcher Settings</h2>
-    <p class="desc" style="margin-bottom:14px;">Session-only business name (resets on refresh).</p>
-    <label for="edit-biz" style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;">Business Name</label>
-    <input id="edit-biz" class="input-glass" type="text" maxlength="60" placeholder="Enter Your Business Name">
-    <div id="edit-err" class="field-err"></div>
+    <p class="desc" style="margin-bottom:14px;">Manage your launcher session.</p>
     <div class="stack">
-      <button id="btn-save-biz" class="btn btn-primary" type="button">Save Business Name</button>
-      <button id="btn-replay" class="btn btn-glass" type="button">Restart From Beginning</button>
+      <button id="btn-replay" class="btn btn-primary" type="button">Restart From Beginning</button>
       <button id="btn-close-sheet" class="btn btn-glass" type="button">Close</button>
     </div>
   </div>
@@ -376,34 +426,26 @@
 
 (function () {
   const TARGET_URL = 'https://beoneiii.github.io/kasuu-network/';
+  const ANDROID_INTENT_URL = 'intent://beoneiii.github.io/kasuu-network/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fbeoneiii.github.io%2Fkasuu-network%2F;end';
+
   const offlinePopup = document.getElementById('offline-popup');
   const screens = {
     intro: document.getElementById('screen-intro'),
-    register: document.getElementById('screen-register'),
-    security: document.getElementById('screen-security'),
-    dashboard: document.getElementById('screen-dashboard')
+    main: document.getElementById('screen-main')
   };
 
-  let sessionBizName = '';
   let isOnline = navigator.onLine;
 
   const introBar = document.getElementById('intro-bar-fill');
   const skipBtn = document.getElementById('btn-skip-intro');
-  const regInput = document.getElementById('reg-name');
-  const regErr = document.getElementById('reg-err');
-  const regNext = document.getElementById('btn-reg-next');
   const fpBtn = document.getElementById('fp-btn');
   const fpRing = document.getElementById('fp-ring');
   const fpPct = document.getElementById('fp-pct');
   const fpStatus = document.getElementById('fp-status');
-  const fpHint = document.getElementById('fp-hint');
-  const openKasuuBtn = document.getElementById('btn-open-kasuu');
-  const dashBiz = document.getElementById('dash-biz');
-  const startBtn = document.getElementById('btn-start-recording');
-  const launchNote = document.getElementById('launch-note');
+  const fpWarning = document.getElementById('fp-warning');
+  const foldCard = document.getElementById('fold-card');
+  const foldToggle = document.getElementById('fold-toggle');
   const sheet = document.getElementById('sheet-settings');
-  const editBiz = document.getElementById('edit-biz');
-  const editErr = document.getElementById('edit-err');
   const toastEl = document.getElementById('toast');
 
   function vibrate(pattern) {
@@ -425,8 +467,7 @@
     }
   }
 
-  /* Continuous background connectivity check:
-     Popup stays on top and cannot be dismissed until internet returns. */
+  /* Continuous background connectivity check */
   async function checkConnectivity() {
     if (!navigator.onLine) {
       setOfflineState(true);
@@ -460,8 +501,24 @@
   function showScreen(name) {
     Object.values(screens).forEach((s) => s.classList.remove('active'));
     if (screens[name]) screens[name].classList.add('active');
-    if (name === 'dashboard') dashBiz.textContent = sessionBizName || 'Your Business';
   }
+
+  /* Launch external site directly */
+  function launchExternalSite() {
+    const isAndroid = /Android/i.test(navigator.userAgent || '');
+    if (isAndroid) {
+      window.location.href = ANDROID_INTENT_URL;
+    } else {
+      window.open(TARGET_URL, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  /* Folding Note Toggle */
+  foldToggle.addEventListener('click', () => {
+    const isOpen = foldCard.classList.toggle('open');
+    foldToggle.setAttribute('aria-expanded', String(isOpen));
+    vibrate(10);
+  });
 
   /* Intro (always runs from start on load/refresh) */
   let introTimer = null;
@@ -472,14 +529,13 @@
     introDone = true;
     clearInterval(introTimer);
     introBar.style.width = '100%';
-    showScreen('register');
+    showScreen('main');
   }
 
   function startFromBeginning() {
-    sessionBizName = '';
-    regInput.value = '';
-    regErr.textContent = '';
-    resetScan();
+    resetScan(false);
+    foldCard.classList.remove('open');
+    foldToggle.setAttribute('aria-expanded', 'false');
     introDone = false;
     clearInterval(introTimer);
     introBar.style.width = '0%';
@@ -496,32 +552,14 @@
 
   skipBtn.addEventListener('click', endIntro);
 
-  /* Registration */
-  function saveReg() {
-    const name = regInput.value.trim();
-    if (!name) {
-      regErr.textContent = 'Please enter your business name to continue.';
-      regInput.focus();
-      vibrate([25, 40, 25]);
-      return;
-    }
-    sessionBizName = name;
-    regErr.textContent = '';
-    vibrate(18);
-    resetScan();
-    showScreen('security');
-  }
-  regNext.addEventListener('click', saveReg);
-  regInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveReg(); });
-
-  /* Fingerprint Hold-to-Scan (laser stays pinned at top until 100%) */
+  /* Fingerprint Hold-to-Scan (resets to 0% on early release, auto-launches at 100%) */
   const STAGES = [
     { at: 0, text: 'Initializing Kasuu security.' },
     { at: 20, text: 'Checking device readiness.' },
     { at: 40, text: 'Establishing secure session.' },
     { at: 60, text: 'Preparing business environment.' },
     { at: 80, text: 'Verifying application integrity.' },
-    { at: 100, text: 'Authentication simulation complete.' }
+    { at: 100, text: 'Opening Kasuu in external browser…' }
   ];
   const CIRC = 2 * Math.PI * 77;
   fpRing.style.strokeDasharray = String(CIRC);
@@ -529,25 +567,29 @@
 
   let pct = 0, holding = false, completed = false, scanLoop = null;
 
-  function resetScan() {
+  function resetScan(showWarning) {
     clearInterval(scanLoop);
     holding = false; completed = false; pct = 0;
     fpBtn.classList.remove('holding');
     fpRing.style.strokeDashoffset = String(CIRC);
     fpPct.textContent = '0%';
-    fpStatus.textContent = 'Hold sensor to scan';
-    fpHint.textContent = 'Keep holding — releasing early pauses the scan.';
-    openKasuuBtn.style.display = 'none';
+    fpStatus.textContent = 'Hold sensor to scan & launch';
+    if (showWarning) {
+      fpWarning.classList.add('show');
+    } else {
+      fpWarning.classList.remove('show');
+    }
   }
 
   function startHold(e) {
     if (completed || !isOnline) return;
     e.preventDefault();
     holding = true;
+    fpWarning.classList.remove('show');
     fpBtn.classList.add('holding');
     vibrate(14);
     clearInterval(scanLoop);
-    scanLoop = setInterval(() => {
+    scanLoop = setInterval(async () => {
       if (!holding || completed) return;
       pct = Math.min(100, pct + 2);
       fpRing.style.strokeDashoffset = String(CIRC - (pct / 100) * CIRC);
@@ -557,40 +599,41 @@
       fpStatus.textContent = msg;
       if (pct % 20 === 0 && pct < 100) vibrate(12);
       if (pct >= 100) {
-        completed = true; holding = false; clearInterval(scanLoop);
+        completed = true;
+        holding = false;
+        clearInterval(scanLoop);
         fpBtn.classList.remove('holding');
-        fpStatus.textContent = 'Verification Complete';
-        openKasuuBtn.style.display = 'inline-flex';
         vibrate([25, 45, 35]);
+
+        const ok = await checkConnectivity();
+        if (!ok) {
+          resetScan(false);
+          return;
+        }
+        launchExternalSite();
+        setTimeout(() => {
+          resetScan(false);
+        }, 2200);
       }
     }, 55);
   }
 
   function releaseHold() {
     if (completed) return;
-    holding = false; clearInterval(scanLoop);
+    const wasScanning = holding || (pct > 0 && pct < 100);
+    holding = false;
+    clearInterval(scanLoop);
     fpBtn.classList.remove('holding');
-    if (pct > 0 && pct < 100) fpStatus.textContent = `Paused at ${pct}% — hold again to finish`;
+    if (wasScanning) {
+      vibrate([20, 30, 20]);
+      resetScan(true);
+    }
   }
 
   fpBtn.addEventListener('pointerdown', startHold);
   window.addEventListener('pointerup', releaseHold);
   window.addEventListener('pointercancel', releaseHold);
   fpBtn.addEventListener('contextmenu', (e) => e.preventDefault());
-  openKasuuBtn.addEventListener('click', () => { vibrate(14); showScreen('dashboard'); });
-
-  /* External Browser Launch */
-  startBtn.addEventListener('click', async (e) => {
-    const ok = await checkConnectivity();
-    if (!ok) { e.preventDefault(); return; }
-    const isAndroid = /Android/i.test(navigator.userAgent || '');
-    launchNote.textContent = 'Opening Kasuu in external browser…';
-    if (!isAndroid) {
-      e.preventDefault();
-      window.open(TARGET_URL, '_blank', 'noopener,noreferrer');
-    }
-    setTimeout(() => { launchNote.textContent = 'Launches Chrome on Android (fallback: default browser).'; }, 2200);
-  });
 
   /* Back button guard */
   window.history.replaceState({ kasuuGuard: true }, '');
@@ -613,21 +656,10 @@
   /* Settings */
   function closeSheet() { sheet.classList.remove('active'); }
   document.getElementById('btn-open-settings').addEventListener('click', () => {
-    editBiz.value = sessionBizName;
-    editErr.textContent = '';
     sheet.classList.add('active');
   });
   document.getElementById('btn-close-sheet').addEventListener('click', closeSheet);
   sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
-  document.getElementById('btn-save-biz').addEventListener('click', () => {
-    const val = editBiz.value.trim();
-    if (!val) { editErr.textContent = 'Business name cannot be empty.'; return; }
-    sessionBizName = val;
-    dashBiz.textContent = sessionBizName;
-    closeSheet();
-    vibrate(14);
-    toast('Business name updated for this session.');
-  });
   document.getElementById('btn-replay').addEventListener('click', () => {
     closeSheet();
     startFromBeginning();
