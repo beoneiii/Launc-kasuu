@@ -280,14 +280,14 @@
     </header>
 
    <div class="fp-center-box">
-      <p class="desc" style="margin-bottom:6px;max-width:320px;">Press and hold the fingerprint sensor to reach 100% and launch Kasuu.</p>
+      <p class="desc" style="margin-bottom:6px;max-width:320px;">Press and hold the fingerprint sensor to reach 100% and open Kasuu.</p>
 
       <div class="fp-stage">
         <svg class="fp-svg" viewBox="0 0 168 168" aria-hidden="true">
           <circle class="fp-track" cx="84" cy="84" r="77"></circle>
           <circle id="fp-ring" class="fp-fill" cx="84" cy="84" r="77"></circle>
         </svg>
-        <button id="fp-btn" class="fp-sensor" type="button" aria-label="Press and hold fingerprint sensor to launch">
+        <button id="fp-btn" class="fp-sensor" type="button" aria-label="Press and hold fingerprint sensor to open Kasuu">
           <div class="fp-top-laser"></div>
           <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
             <path d="M16 29c0-9 7-16 16-16s16 7 16 16"/><path d="M21 31c0-6 5-11 11-11s11 5 11 11c0 9-3 16-6 21"/>
@@ -298,7 +298,7 @@
       </div>
 
       <div id="fp-pct" class="fp-pct">0%</div>
-      <div id="fp-status" class="fp-status">Hold sensor to scan &amp; launch</div>
+      <div id="fp-status" class="fp-status">Hold sensor to scan &amp; open</div>
       <div id="fp-warning" class="fp-warning" role="alert">Scan released too early — reset to 0%. Keep holding.</div>
     </div>
 
@@ -433,8 +433,7 @@
 'use strict';
 
 (function () {
-  const TARGET_URL = 'https://beoneiii.github.io/kasuu-network/';
-  const ANDROID_INTENT_URL = 'intent://beoneiii.github.io/kasuu-network/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fbeoneiii.github.io%2Fkasuu-network%2F;end';
+  const KASUU_URL = 'https://beoneiii.github.io/kasuu-network/';
 
   const firebaseConfig = {
     apiKey: "AIzaSyAb6wtHC5AklCErXViI6foCWmiZWOocebA",
@@ -507,7 +506,7 @@
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 3500);
-      await fetch(`${TARGET_URL}?ping=${Date.now()}`, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+      await fetch(`${KASUU_URL}?ping=${Date.now()}`, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
       clearTimeout(timer);
       setOfflineState(false);
       return true;
@@ -808,14 +807,14 @@
   }
   skipBtn.addEventListener('click', endIntro);
 
-  /* Fingerprint Scan & Direct Launch */
+  /* Fingerprint Scan (No External Site Launch) */
   const STAGES = [
     { at: 0, text: 'Initializing Kasuu security.' },
     { at: 20, text: 'Checking device readiness.' },
     { at: 40, text: 'Establishing secure session.' },
     { at: 60, text: 'Preparing business environment.' },
     { at: 80, text: 'Verifying application integrity.' },
-    { at: 100, text: 'Opening Kasuu in external browser...' }
+    { at: 100, text: 'Opening Kasuu...' }
   ];
   const CIRC = 2 * Math.PI * 77;
   fpRing.style.strokeDasharray = String(CIRC);
@@ -829,14 +828,8 @@
     fpBtn.classList.remove('holding');
     fpRing.style.strokeDashoffset = String(CIRC);
     fpPct.textContent = '0%';
-    fpStatus.textContent = 'Hold sensor to scan & launch';
+    fpStatus.textContent = 'Hold sensor to scan &amp; open';
     fpWarning.classList.toggle('show', Boolean(showWarning));
-  }
-
-  function launchExternalSite() {
-    const isAndroid = /Android/i.test(navigator.userAgent || '');
-    if (isAndroid) window.location.href = ANDROID_INTENT_URL;
-    else window.open(TARGET_URL, '_blank', 'noopener,noreferrer');
   }
 
   function startHold(e) {
@@ -862,8 +855,8 @@
         vibrate([25, 45, 35]);
         const ok = await checkConnectivity();
         if (!ok) { resetScan(false); return; }
-        launchExternalSite();
-        setTimeout(() => resetScan(false), 2200);
+        toast('Opening Kasuu...');
+        window.location.assign(KASUU_URL);
       }
     }, 55);
   }
