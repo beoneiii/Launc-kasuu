@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>KASUU NETWORK — Your Business Solutions</title>
+<title>KASUU NETWORK — Launcher</title>
 <style>
 :root {
   --bg-page: #ffffff;
@@ -23,6 +23,8 @@
   --border-strong: #cbd5e1;
   --danger: #dc2626;
   --danger-bg: #fef2f2;
+  --ok: #16a34a;
+  --ok-bg: #dcfce7;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -31,184 +33,179 @@
   --transition: 0.18s ease;
 }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0; padding: 0; min-height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--bg-page); color: var(--text-main); overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-page); color: var(--text-main); overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
 
-  /* Persistent blocking popup when there is no internet */
-  #offline-popup {
-    display: none; position: fixed; inset: 0; z-index: 9999;
-    background-color: rgba(15, 23, 42, 0.72);
-    align-items: center; justify-content: center; padding: 20px;
-  }
-  #offline-popup.active { display: flex; }
-  .offline-card {
-    width: 100%; max-width: 380px; padding: 28px 22px; text-align: center;
-    background-color: var(--bg-card); border: 1px solid var(--border);
-    border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
-  }
-  .offline-icon {
-    width: 56px; height: 56px; border-radius: var(--radius-md); margin: 0 auto 14px;
-    display: flex; align-items: center; justify-content: center;
-    background-color: var(--danger-bg); color: var(--danger);
-  }
-  .offline-dot {
-    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-    background-color: var(--danger); margin-right: 6px;
-  }
+/* Offline Popup */
+#offline-popup {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background-color: rgba(15, 23, 42, 0.72);
+  align-items: center; justify-content: center; padding: 20px;
+}
+#offline-popup.active { display: flex; }
+.offline-card {
+  width: 100%; max-width: 380px; padding: 28px 22px; text-align: center;
+  background-color: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+.offline-icon {
+  width: 56px; height: 56px; border-radius: var(--radius-md); margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center;
+  background-color: var(--danger-bg); color: var(--danger);
+}
+.offline-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background-color: var(--danger); margin-right: 6px;
+}
 
-  .screen {
-    display: none; position: fixed; inset: 0; z-index: 10;
-    flex-direction: column; align-items: center; justify-content: center;
-    padding: 24px 18px; overflow-y: auto; -webkit-overflow-scrolling: touch;
-    background-color: var(--bg-page);
-  }
-  .screen.active { display: flex; }
-  #screen-main { justify-content: flex-start; padding: 20px 16px 40px; }
+.screen {
+  display: none; position: fixed; inset: 0; z-index: 10;
+  flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px 18px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background-color: var(--bg-page);
+}
+.screen.active { display: flex; }
+#screen-main { justify-content: flex-start; padding: 20px 16px 40px; }
 
-  .container { width: 100%; max-width: 480px; margin: 0 auto; position: relative; z-index: 2; }
-  .panel {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    border-radius: var(--radius-lg);
-  }
+.container { width: 100%; max-width: 520px; margin: 0 auto; position: relative; z-index: 2; }
+.panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+}
 
-  /* Flat Intro */
-  .intro-stage {
-    width: 120px; height: 120px; margin: 0 auto 20px;
-    border-radius: var(--radius-lg);
-    background-color: var(--primary-soft);
-    border: 1px solid #bae6fd;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--primary-active);
-  }
-  .intro-title { font-size: 28px; font-weight: 800; letter-spacing: 1px; margin: 0 0 8px; color: var(--text-main); }
-  .intro-sub { font-size: 14px; color: var(--text-secondary); margin: 0 0 18px; line-height: 1.5; }
-  .intro-bar { width: 220px; height: 6px; border-radius: 999px; background-color: var(--primary-soft); margin: 0 auto 14px; overflow: hidden; }
-  .intro-bar-fill { height: 100%; width: 0%; background-color: var(--primary); transition: width 0.12s linear; }
-  .skip-btn { background-color: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--primary-active); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer; }
-  .skip-btn:hover { background-color: var(--primary-soft); }
+/* 10-Second Bars Loader Screen */
+.bars-loader-wrap {
+  width: 100%; max-width: 420px; text-align: center; padding: 28px 20px;
+}
+.bars-eq {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  height: 76px; margin: 0 auto 18px;
+}
+.bars-eq i {
+  display: block; width: 8px; border-radius: 999px;
+  background-color: var(--ok);
+  animation: kasuuEq 1s ease-in-out infinite;
+}
+.bars-eq i:nth-child(1) { height: 28px; animation-delay: 0.0s; }
+.bars-eq i:nth-child(2) { height: 44px; animation-delay: 0.12s; }
+.bars-eq i:nth-child(3) { height: 64px; animation-delay: 0.24s; }
+.bars-eq i:nth-child(4) { height: 50px; animation-delay: 0.36s; }
+.bars-eq i:nth-child(5) { height: 36px; animation-delay: 0.48s; }
+.bars-eq i:nth-child(6) { height: 24px; animation-delay: 0.6s; }
+@keyframes kasuuEq {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.65; }
+  50% { transform: scaleY(1.15); opacity: 1; }
+}
+.intro-title { font-size: 26px; font-weight: 800; letter-spacing: 0.8px; margin: 0 0 6px; color: var(--text-main); }
+.intro-sub { font-size: 13.5px; color: var(--text-secondary); margin: 0 0 16px; }
+.bars-countdown { font-size: 13px; font-weight: 800; color: var(--primary-active); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.bars-meter {
+  display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px;
+  max-width: 300px; margin: 0 auto 16px;
+}
+.bars-meter span {
+  height: 8px; border-radius: 999px; background-color: var(--primary-soft);
+  transition: background-color 0.15s ease;
+}
+.bars-meter span.done { background-color: var(--ok); }
+.bars-meter span.active { background-color: var(--primary); }
+.skip-btn {
+  background-color: var(--bg-surface); border: 1px solid var(--border-strong);
+  color: var(--primary-active); font-size: 13px; font-weight: 700;
+  padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer;
+}
+.skip-btn:hover { background-color: var(--primary-soft); }
 
-  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background-color: var(--primary-soft); border: 1px solid #bae6fd; color: var(--primary-active); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
-  .pill-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--primary); }
-  h1.title { font-size: 24px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02em; color: var(--text-main); }
-  p.desc { font-size: 14px; color: var(--text-secondary); line-height: 1.55; margin: 0 0 18px; }
+/* Header with Settings on left, Bell on right */
+.dash-top {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.dash-brand { text-align: center; flex: 1; min-width: 0; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: 999px; background-color: var(--primary-soft); border: 1px solid #bae6fd;
+  color: var(--primary-active); font-size: 11px; font-weight: 700; text-transform: uppercase;
+}
+.pill.premium { background-color: var(--ok-bg); border-color: #bbf7d0; color: var(--ok); }
+.pill-dot { width: 6px; height: 6px; border-radius: 50%; background-color: currentColor; }
+h1.title { font-size: 22px; font-weight: 800; margin: 6px 0 0; color: var(--text-main); }
+p.desc { font-size: 14px; color: var(--text-secondary); line-height: 1.55; margin: 0 0 16px; }
 
-  .btn { width: 100%; border: 1px solid transparent; border-radius: var(--radius-sm); padding: 12px 16px; min-height: 44px; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; transition: background-color var(--transition), border-color var(--transition); }
-  .btn-primary { background-color: var(--primary); color: #ffffff; }
-  .btn-primary:hover { background-color: var(--primary-hover); }
-  .btn-primary:active { background-color: var(--primary-active); }
-  .btn-glass { background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-strong); }
-  .btn-glass:hover { background-color: #f1f5f9; }
-  .btn-danger { background-color: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+.icon-btn {
+  position: relative; width: 44px; height: 44px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong); background-color: var(--bg-page); color: var(--text-main);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+.icon-btn:hover { background-color: var(--bg-surface); border-color: var(--primary); color: var(--primary-active); }
+.bell-badge {
+  position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px;
+  border-radius: 999px; background-color: var(--danger); color: #ffffff; font-size: 10.5px; font-weight: 800;
+  display: none; align-items: center; justify-content: center;
+}
+.bell-badge.show { display: inline-flex; }
 
-  /* Top Bar + Bell */
-  .dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .icon-btn {
-    position: relative; width: 44px; height: 44px; border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong); background-color: var(--bg-page); color: var(--text-main);
-    display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: background-color var(--transition), border-color var(--transition);
-  }
-  .icon-btn:hover { background-color: var(--bg-surface); border-color: var(--primary); color: var(--primary-active); }
-  .bell-badge {
-    position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px;
-    border-radius: 999px; background-color: var(--danger); color: #ffffff; font-size: 10.5px; font-weight: 800;
-    display: none; align-items: center; justify-content: center;
-  }
-  .bell-badge.show { display: inline-flex; }
+/* Minimal Continue Interface */
+.continue-card {
+  padding: 24px 20px; text-align: center;
+  background-color: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); display: grid; gap: 14px;
+}
+.btn {
+  width: 100%; border: 1px solid transparent; border-radius: var(--radius-sm);
+  padding: 13px 16px; min-height: 46px; font-size: 15px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+.btn-primary { background-color: var(--primary); color: #ffffff; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-ok { background-color: var(--ok); color: #ffffff; }
+.btn-glass { background-color: var(--bg-card); color: var(--text-main); border-color: var(--border-strong); }
+.btn-danger { background-color: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
 
-  /* Fingerprint Center */
-  .fp-center-box { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px 12px 12px; min-height: 42vh; background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-  .fp-stage { position: relative; width: 176px; height: 176px; margin: 10px auto 14px; display: flex; align-items: center; justify-content: center; }
-  .fp-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-  .fp-track { fill: none; stroke: var(--primary-soft); stroke-width: 6; }
-  .fp-fill { fill: none; stroke: var(--primary); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.08s linear; }
-  .fp-sensor {
-    width: 136px; height: 136px; border-radius: 50%; border: 2px solid var(--primary);
-    background-color: var(--bg-page); color: var(--primary-active);
-    display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; overflow: hidden; user-select: none; touch-action: none; padding: 0;
-    transition: background-color var(--transition), border-color var(--transition);
-  }
-  .fp-sensor.holding { background-color: var(--primary-soft); border-color: var(--primary-active); }
-  .fp-top-laser { position: absolute; top: 10px; left: 18px; right: 18px; height: 3px; border-radius: 999px; background-color: var(--primary); opacity: 0.25; }
-  .fp-sensor.holding .fp-top-laser { opacity: 1; background-color: var(--primary-active); }
-  .fp-pct { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0 0 4px; color: var(--text-main); }
-  .fp-status { font-size: 13.5px; font-weight: 700; color: var(--primary-active); min-height: 20px; margin: 0 0 4px; }
-  .fp-warning { font-size: 12px; font-weight: 700; color: var(--danger); min-height: 18px; margin: 2px 0 4px; display: none; }
-  .fp-warning.show { display: block; }
+/* Modals & Sheets */
+.modal-backdrop, .sheet-backdrop {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background-color: rgba(15, 23, 42, 0.72);
+  align-items: center; justify-content: center; padding: 14px;
+}
+.sheet-backdrop { align-items: flex-end; z-index: 100; }
+.modal-backdrop.active, .sheet-backdrop.active { display: flex; }
+.modal-card { width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; padding: 20px 18px; }
+.sheet { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; padding: 18px 18px 22px; }
+.grabber { width: 42px; height: 4px; border-radius: 4px; background-color: var(--border-strong); margin: 0 auto 14px; }
+.stack { display: grid; gap: 10px; margin-top: 12px; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.x-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background-color: var(--bg-surface); color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 
-  /* Folding Note */
-  .fold-card { margin-top: 14px; border-radius: var(--radius-lg); overflow: hidden; }
-  .fold-toggle { width: 100%; border: none; background-color: var(--bg-card); padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; color: var(--text-main); font-family: inherit; text-align: left; }
-  .fold-toggle:hover { background-color: var(--bg-surface); }
-  .fold-toggle-title { font-size: 13.5px; font-weight: 800; }
-  .fold-toggle-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
-  .fold-chevron { width: 28px; height: 28px; border-radius: var(--radius-sm); background-color: var(--primary-soft); color: var(--primary-active); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .fold-card.open .fold-chevron { transform: rotate(180deg); }
-  .fold-content { display: none; border-top: 1px solid var(--border); }
-  .fold-card.open .fold-content { display: block; }
-  .fold-body { padding: 14px 16px 18px; display: grid; gap: 12px; }
-  .fp-note-box { font-size: 12px; color: var(--text-secondary); padding: 12px 14px; line-height: 1.5; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border); }
-  .card-pad { padding: 16px 14px; margin: 0; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border); }
-  .card-title { font-size: 14.5px; font-weight: 800; margin: 0 0 8px; color: var(--text-main); }
-  .feat-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
-  .feat-list li { display: flex; gap: 10px; font-size: 13px; line-height: 1.45; color: var(--text-secondary); }
-  .chk { width: 20px; height: 20px; border-radius: 50%; background-color: var(--primary-soft); color: var(--primary-active); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-  .steps { display: grid; gap: 9px; }
-  .step { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: var(--radius-sm); background-color: var(--bg-card); border: 1px solid var(--border); }
-  .step-n { width: 28px; height: 28px; border-radius: var(--radius-sm); background-color: var(--primary); color: #ffffff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .step-t { font-size: 12.5px; font-weight: 600; color: var(--text-main); }
-  .footer { text-align: center; padding: 18px 8px 4px; }
-  .footer-b { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: var(--text-main); }
-  .footer-t { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 14px; }
+.cmp-table th, .cmp-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+.cmp-table th { background-color: var(--primary-soft); font-weight: 800; }
 
-  /* Modals & Sheets */
-  .modal-backdrop, .sheet-backdrop {
-    display: none; position: fixed; inset: 0; z-index: 200;
-    background-color: rgba(15, 23, 42, 0.72);
-    align-items: center; justify-content: center; padding: 14px;
-  }
-  .sheet-backdrop { align-items: flex-end; z-index: 100; }
-  .modal-backdrop.active, .sheet-backdrop.active { display: flex; }
-  .modal-card { width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; padding: 20px 18px; position: relative; }
-  .sheet { width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; padding: 18px 18px 22px; }
-  .grabber { width: 42px; height: 4px; border-radius: 4px; background-color: var(--border-strong); margin: 0 auto 14px; }
-  .stack { display: grid; gap: 10px; margin-top: 12px; }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .x-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background-color: var(--bg-surface); color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-  .x-btn:hover { background-color: #e2e8f0; }
+.notif-list { display: grid; gap: 10px; }
+.notif-item { padding: 14px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border); }
+.notif-item-title { font-size: 15px; font-weight: 800; margin: 0; display: inline-flex; align-items: center; gap: 6px; }
+.unread-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--primary); display: inline-block; }
+.notif-item-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.notif-actions { display: flex; gap: 8px; margin-top: 10px; }
+.notif-actions .btn { padding: 9px 12px; font-size: 13px; min-height: 38px; }
 
-  /* Notification Media & Rich Text */
-  .notif-media-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border); }
-  .notif-media-video { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-md); background-color: var(--text-main); }
-  .notif-body { font-size: 14px; line-height: 1.55; color: var(--text-main); word-break: break-word; }
-  .notif-body h1,.notif-body h2,.notif-body h3,.notif-body h4,.notif-body h5,.notif-body h6 { margin: 8px 0 4px; font-weight: 800; }
-  .notif-body h1 { font-size: 21px; } .notif-body h2 { font-size: 19px; } .notif-body h3 { font-size: 17px; }
-  .notif-body h4 { font-size: 15px; } .notif-body h5 { font-size: 14px; } .notif-body h6 { font-size: 13px; }
-  .notif-list { display: grid; gap: 10px; }
-  .notif-item { padding: 14px; border-radius: var(--radius-md); background-color: var(--bg-surface); border: 1px solid var(--border); }
-  .notif-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .notif-item-title { font-size: 15px; font-weight: 800; margin: 0; display: inline-flex; align-items: center; gap: 6px; }
-  .unread-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--primary); display: inline-block; flex-shrink: 0; }
-  .notif-item-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-  .notif-actions { display: flex; gap: 8px; margin-top: 10px; }
-  .notif-actions .btn { padding: 10px 12px; font-size: 13px; }
-
-  #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background-color: var(--text-main); color: #ffffff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 1500; opacity: 0; pointer-events: none; transition: opacity var(--transition); }
-  #toast.show { opacity: 1; }
+#toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background-color: var(--text-main); color: #ffffff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 1500; opacity: 0; pointer-events: none; transition: opacity var(--transition); }
+#toast.show { opacity: 1; }
 </style>
 </head>
 <body>
 
-<!-- PERSISTENT NO-INTERNET POPUP -->
-<div id="offline-popup" role="alertdialog" aria-modal="true" aria-labelledby="offline-title">
+<!-- OFFLINE POPUP -->
+<div id="offline-popup" role="alertdialog" aria-modal="true">
   <div class="offline-card">
     <div class="offline-icon" aria-hidden="true">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -221,206 +218,132 @@
         <line x1="12" y1="20" x2="12.01" y2="20"></line>
       </svg>
     </div>
-    <h2 id="offline-title" style="margin:0 0 8px;font-size:21px;font-weight:800;">No Internet Connection</h2>
+    <h2 style="margin:0 0 8px;font-size:21px;font-weight:800;">No Internet Connection</h2>
     <p style="margin:0 0 14px;font-size:13.5px;color:#475569;line-height:1.5;">
-      You are currently offline. This window stays locked on top and blocks access until your internet connection is restored.
+      Reconnect to continue into Kasuu Network.
     </p>
-    <div id="offline-status" style="font-size:12px;font-weight:700;color:#dc2626;">
+    <div style="font-size:12px;font-weight:700;color:#dc2626;">
       <span class="offline-dot"></span>Waiting for internet connection...
     </div>
   </div>
 </div>
 
-<!-- 1. INTRO -->
-<section id="screen-intro" class="screen active" aria-label="Kasuu Network Loading">
-  <div class="container" style="text-align:center;">
-    <div class="intro-stage" aria-hidden="true">
-      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-        <path d="M8 12h8"></path>
-        <path d="M12 8v8"></path>
-      </svg>
+<!-- 1. 10-SECOND BARS LOADER -->
+<section id="screen-loader" class="screen active" aria-label="Loading">
+  <div class="bars-loader-wrap">
+    <div class="bars-eq" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
     <h1 class="intro-title">KASUU NETWORK</h1>
-    <p class="intro-sub">Your Business. Your Records. Your Financial Intelligence.</p>
-    <div class="intro-bar"><div id="intro-bar-fill" class="intro-bar-fill"></div></div>
-    <button id="btn-skip-intro" class="skip-btn" type="button" style="display:inline-flex;align-items:center;gap:6px;">
-      <span>Continue</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="5" y1="12" x2="19" y2="12"></line>
-        <polyline points="12 5 19 12 12 19"></polyline>
-      </svg>
-    </button>
+    <p class="intro-sub">Preparing your saved workspace...</p>
+    <div id="bars-countdown" class="bars-countdown">10s</div>
+    <div id="bars-meter" class="bars-meter" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <button id="btn-skip-loader" class="skip-btn" type="button">Skip to Continue</button>
   </div>
 </section>
 
-<!-- 2. MERGED FINGERPRINT SCAN & LAUNCHER -->
-<section id="screen-main" class="screen" aria-label="Kasuu Network Security Launcher">
+<!-- 2. CONTINUE INTERFACE (Settings icon left, Bell icon right) -->
+<section id="screen-main" class="screen" aria-label="Launcher Continue">
   <div class="container">
     <header class="dash-top">
-      <div>
-        <div class="pill" style="margin-bottom:6px;"><span class="pill-dot"></span> Kasuu Network</div>
-        <h1 class="title" style="font-size:22px;margin-bottom:0;">Your Business Solutions</h1>
-      </div>
-      <div class="top-actions">
-        <button id="btn-open-bell" class="icon-btn" type="button" aria-label="Notifications">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
-          <span id="bell-badge" class="bell-badge">0</span>
-        </button>
-        <button id="btn-open-settings" class="icon-btn" type="button" aria-label="Settings">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-   <div class="fp-center-box">
-      <p class="desc" style="margin-bottom:6px;max-width:320px;">Press and hold the fingerprint sensor to reach 100% and open Kasuu.</p>
-
-      <div class="fp-stage">
-        <svg class="fp-svg" viewBox="0 0 168 168" aria-hidden="true">
-          <circle class="fp-track" cx="84" cy="84" r="77"></circle>
-          <circle id="fp-ring" class="fp-fill" cx="84" cy="84" r="77"></circle>
+      <button id="btn-open-settings" class="icon-btn" type="button" aria-label="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
-        <button id="fp-btn" class="fp-sensor" type="button" aria-label="Press and hold fingerprint sensor to open Kasuu">
-          <div class="fp-top-laser"></div>
-          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-            <path d="M16 29c0-9 7-16 16-16s16 7 16 16"/><path d="M21 31c0-6 5-11 11-11s11 5 11 11c0 9-3 16-6 21"/>
-            <path d="M26 32c0-3.5 2.7-6.2 6-6.2s6 2.7 6 6.2c0 8-2.5 14.5-7 20"/><path d="M32 31c0 7-1.5 13-4.5 18"/>
-            <path d="M16 35c0 6 1.5 11 4 15"/><path d="M48 34c0 6-1.5 11-4 15"/><path d="M12 27c1-11 9.5-19 20-19s19 8 20 19"/>
-          </svg>
-        </button>
-      </div>
-
-      <div id="fp-pct" class="fp-pct">0%</div>
-      <div id="fp-status" class="fp-status">Hold sensor to scan &amp; open</div>
-      <div id="fp-warning" class="fp-warning" role="alert">Scan released too early — reset to 0%. Keep holding.</div>
-    </div>
-
-    <!-- FOLDING NOTE UNDER SENSOR -->
-    <div id="fold-card" class="panel fold-card">
-      <button id="fold-toggle" class="fold-toggle" type="button" aria-expanded="false" aria-controls="fold-content">
-        <div>
-          <div class="fold-toggle-title">Authorization Note &amp; Kasuu Guide</div>
-          <div class="fold-toggle-sub">Tap to unfold and read details</div>
-        </div>
-        <span class="fold-chevron" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </span>
       </button>
 
-      <div id="fold-content" class="fold-content">
-        <div class="fold-body">
-          <div class="fp-note-box">“Please ensure that you are authorized to access the business or are an employee or owner of the business. Attempting to access business transaction records without proper legal authorization may be considered an attempted act of fraud or theft.”</div>
-
-          <div class="card-pad">
-            <h2 class="card-title">About Kasuu Network</h2>
-            <p style="font-size:13px;line-height:1.55;margin:0;color:var(--text-secondary);">Kasuu Network is trying to bring your business to the easiest way of managing daily business records through simple transaction entry, automated record generation, financial analytics and organized business documentation.</p>
-            <ul class="feat-list">
-              <li><span class="chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Record daily business transactions without pen and paper.</span></li>
-              <li><span class="chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Register frequently sold items for faster entry.</span></li>
-              <li><span class="chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Automatically calculate daily sales totals.</span></li>
-              <li><span class="chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Organize business activities into date-based history files.</span></li>
-              <li><span class="chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Track transaction timestamps and editing activities.</span></li>
-              <li><span class="chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Generate professional financial reports.</span></li>
-              <li><span class="chk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Export and share business records.</span></li>
-            </ul>
-          </div>
-
-          <div class="card-pad">
-            <h2 class="card-title">How to Use Kasuu</h2>
-            <div class="steps">
-              <div class="step"><div class="step-n">1</div><div class="step-t">Open the transaction application.</div></div>
-              <div class="step"><div class="step-n">2</div><div class="step-t">Create a new daily business record.</div></div>
-              <div class="step"><div class="step-n">3</div><div class="step-t">Select registered items or enter custom items and their amounts.</div></div>
-              <div class="step"><div class="step-n">4</div><div class="step-t">Save transactions and generate your daily financial report.</div></div>
-            </div>
-          </div>
-        </div>
+      <div class="dash-brand">
+        <span id="saved-tier-pill" class="pill"><span class="pill-dot"></span> Free Version</span>
+        <h1 class="title">KASUU NETWORK</h1>
       </div>
-    </div>
 
-    <footer class="footer">
-      <div class="footer-b">KASUU NETWORK</div>
-      <div class="footer-t">Simple Records. Smarter Business.</div>
-    </footer>
+      <button id="btn-open-bell" class="icon-btn" type="button" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span id="bell-badge" class="bell-badge">0</span>
+      </button>
+    </header>
+
+    <div class="continue-card">
+      <p id="saved-tier-note" class="desc" style="margin:0;">
+        Ready to continue to your saved edition.
+      </p>
+      <button id="btn-continue" class="btn btn-primary" type="button">Continue</button>
+    </div>
   </div>
 </section>
 
-<!-- NEW MESSAGE ALERT POPUP (ON OPEN FROM BEGINNING) -->
-<div id="modal-alert" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="alert-title">
+<!-- FIRST-TIME VERSION POPUP -->
+<div id="modal-tier-choice" class="modal-backdrop" role="dialog" aria-modal="true">
   <div class="panel modal-card">
     <div class="modal-head">
-      <div class="pill" style="margin:0;"><span class="pill-dot"></span> New Message</div>
-      <button id="btn-alert-close" class="x-btn" type="button" aria-label="Cancel">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+      <div class="pill" style="margin:0;"><span class="pill-dot"></span> Choose Version</div>
+      <button id="btn-tier-close" class="x-btn" type="button" aria-label="Close">✕</button>
     </div>
-    <h2 id="alert-title" class="title" style="font-size:20px;margin-bottom:4px;">You have a new message</h2>
-    <p id="alert-sub" class="desc" style="margin-bottom:14px;">Tap View to open it now, or Cancel to leave it in your inbox.</p>
+    <h2 class="title" style="font-size:19px;margin:0 0 6px;">Free vs. Premium Version</h2>
+    <p class="desc" style="margin-bottom:6px;">
+      Saved to local storage so you are not asked again unless you switch in Settings.
+    </p>
+    <table class="cmp-table">
+      <thead>
+        <tr><th>Feature</th><th>Free</th><th>Premium</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Price</td><td>Free</td><td>Payment required</td></tr>
+        <tr><td>Open Mode</td><td>Kasuu Network</td><td>Internal open</td></tr>
+      </tbody>
+    </table>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-      <button id="btn-alert-cancel" class="btn btn-glass" type="button">Cancel</button>
-      <button id="btn-alert-view" class="btn btn-primary" type="button">View</button>
+      <button id="btn-choose-free" class="btn btn-glass" type="button">Free Version</button>
+      <button id="btn-choose-premium" class="btn btn-ok" type="button">Premium Version</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS SHEET -->
+<div id="sheet-settings" class="sheet-backdrop" role="dialog" aria-modal="true">
+  <div class="panel sheet">
+    <div class="grabber"></div>
+    <h2 class="title" style="font-size:19px;margin:0 0 6px;">Launcher Settings</h2>
+    <p class="desc" style="margin-bottom:10px;">Switch your saved version or replay the 10-second bars loader.</p>
+    <div class="stack">
+      <button id="btn-set-free" class="btn btn-glass" type="button">Use Free Version</button>
+      <button id="btn-set-premium" class="btn btn-ok" type="button">Use Premium Version (Payment Required)</button>
+      <button id="btn-replay" class="btn btn-primary" type="button">Replay 10s Bars Loader</button>
+      <button id="btn-close-sheet" class="btn btn-glass" type="button">Close</button>
     </div>
   </div>
 </div>
 
 <!-- NOTIFICATION INBOX MODAL -->
-<div id="modal-inbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inbox-title">
+<div id="modal-inbox" class="modal-backdrop" role="dialog" aria-modal="true">
   <div class="panel modal-card">
     <div class="modal-head">
-      <h2 id="inbox-title" class="title" style="font-size:20px;margin:0;">Notifications</h2>
-      <button id="btn-inbox-close" class="x-btn" type="button" aria-label="Close">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+      <h2 class="title" style="font-size:19px;margin:0;">Notifications</h2>
+      <button id="btn-inbox-close" class="x-btn" type="button" aria-label="Close">✕</button>
     </div>
     <div id="inbox-list" class="notif-list"></div>
   </div>
 </div>
 
 <!-- NOTIFICATION READER MODAL -->
-<div id="modal-reader" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+<div id="modal-reader" class="modal-backdrop" role="dialog" aria-modal="true">
   <div class="panel modal-card">
     <div class="modal-head">
       <h2 id="reader-title" class="title" style="font-size:19px;margin:0;">Message</h2>
-      <button id="btn-reader-close" class="x-btn" type="button" aria-label="Close">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+      <button id="btn-reader-close" class="x-btn" type="button" aria-label="Close">✕</button>
     </div>
     <div id="reader-meta" class="notif-item-meta" style="margin-bottom:10px;"></div>
-    <div id="reader-content" style="display:grid;gap:12px;"></div>
+    <div id="reader-content" style="font-size:14px;line-height:1.55;"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
-      <button id="btn-reader-delete" class="btn btn-danger" type="button">Delete Message</button>
+      <button id="btn-reader-delete" class="btn btn-danger" type="button">Delete</button>
       <button id="btn-reader-done" class="btn btn-primary" type="button">Done</button>
-    </div>
-  </div>
-</div>
-
-<!-- SETTINGS SHEET -->
-<div id="sheet-settings" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-  <div class="panel sheet">
-    <div class="grabber"></div>
-    <h2 id="sheet-title" class="title" style="font-size:20px;margin-bottom:4px;">Launcher Settings</h2>
-    <p class="desc" style="margin-bottom:14px;">Manage your launcher session.</p>
-    <div class="stack">
-      <button id="btn-replay" class="btn btn-primary" type="button">Restart From Beginning</button>
-      <button id="btn-close-sheet" class="btn btn-glass" type="button">Close</button>
     </div>
   </div>
 </div>
@@ -433,7 +356,13 @@
 'use strict';
 
 (function () {
-  const KASUU_URL = 'https://beoneiii.github.io/kasuu-network/';
+  const FREE_URL = 'https://beoneiii.github.io/kasuu-network/';
+  const PREMIUM_URL = 'https://beoneiii.github.io/Kasuu-Network-Premium/';
+  const ANDROID_FREE_INTENT_URL = 'intent://beoneiii.github.io/kasuu-network/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fbeoneiii.github.io%2Fkasuu-network%2F;end';
+
+  const LS_TIER = 'kasuu_launcher_tier_v1';
+  const LS_DELETED = 'kasuu_deleted_notifs_v1';
+  const LS_VIEWED = 'kasuu_viewed_notifs_v1';
 
   const firebaseConfig = {
     apiKey: "AIzaSyAb6wtHC5AklCErXViI6foCWmiZWOocebA",
@@ -448,459 +377,222 @@
   firebase.initializeApp(firebaseConfig);
   const db = firebase.database();
 
-  const LS_DELETED = 'kasuu_deleted_notifs_v1';
-  const LS_VIEWED  = 'kasuu_viewed_notifs_v1';
-  const LS_ALERTED = 'kasuu_alerted_notifs_v1';
-
   const offlinePopup = document.getElementById('offline-popup');
-  const screens = {
-    intro: document.getElementById('screen-intro'),
-    main: document.getElementById('screen-main')
-  };
+  const screenLoader = document.getElementById('screen-loader');
+  const screenMain = document.getElementById('screen-main');
+  const barsCountdown = document.getElementById('bars-countdown');
+  const barSpans = [...document.querySelectorAll('#bars-meter span')];
 
-  let isOnline = navigator.onLine;
-  let allNotifications = [];
-  let activeReaderId = null;
-  let readerStartMs = 0;
-  let alertQueue = [];
-  let alertShownThisBoot = false;
-
-  const introBar = document.getElementById('intro-bar-fill');
-  const skipBtn = document.getElementById('btn-skip-intro');
-  const fpBtn = document.getElementById('fp-btn');
-  const fpRing = document.getElementById('fp-ring');
-  const fpPct = document.getElementById('fp-pct');
-  const fpStatus = document.getElementById('fp-status');
-  const fpWarning = document.getElementById('fp-warning');
-  const foldCard = document.getElementById('fold-card');
-  const foldToggle = document.getElementById('fold-toggle');
-  const bellBadge = document.getElementById('bell-badge');
-  const inboxList = document.getElementById('inbox-list');
-  const modalAlert = document.getElementById('modal-alert');
+  const modalTierChoice = document.getElementById('modal-tier-choice');
+  const sheetSettings = document.getElementById('sheet-settings');
   const modalInbox = document.getElementById('modal-inbox');
   const modalReader = document.getElementById('modal-reader');
-  const sheet = document.getElementById('sheet-settings');
+  const inboxList = document.getElementById('inbox-list');
+  const bellBadge = document.getElementById('bell-badge');
   const toastEl = document.getElementById('toast');
 
-  function readSet(key) {
-    try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch { return new Set(); }
-  }
-  function saveSet(key, set) {
-    try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch {}
-  }
+  let loaderTimer = null;
+  let allNotifications = [];
+  let activeReaderId = null;
 
-  function vibrate(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch {} }
-  function toast(msg) {
-    toastEl.textContent = msg; toastEl.classList.add('show');
-    clearTimeout(toast._t); toast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
-  }
-
-  function setOfflineState(offline) {
-    isOnline = !offline;
-    offlinePopup.classList.toggle('active', offline);
-    if (offline) releaseHold();
-  }
-
-  async function checkConnectivity() {
-    if (!navigator.onLine) { setOfflineState(true); return false; }
+  function getTier() {
     try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 3500);
-      await fetch(`${KASUU_URL}?ping=${Date.now()}`, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
-      clearTimeout(timer);
-      setOfflineState(false);
-      return true;
-    } catch {
-      setOfflineState(true);
-      return false;
+      const v = localStorage.getItem(LS_TIER);
+      return (v === 'free' || v === 'premium') ? v : null;
+    } catch { return null; }
+  }
+  function setTier(tier) {
+    try { localStorage.setItem(LS_TIER, tier); } catch {}
+    renderTierUI();
+  }
+  function renderTierUI() {
+    const tier = getTier() || 'free';
+    const pill = document.getElementById('saved-tier-pill');
+    const note = document.getElementById('saved-tier-note');
+    const btn = document.getElementById('btn-continue');
+    if (tier === 'premium') {
+      pill.className = 'pill premium';
+      pill.innerHTML = '<span class="pill-dot"></span> Premium Version';
+      note.textContent = 'Saved in local storage: Premium (Payment Required) — opens internally.';
+      btn.className = 'btn btn-ok';
+      btn.textContent = 'Continue to Premium';
+    } else {
+      pill.className = 'pill';
+      pill.innerHTML = '<span class="pill-dot"></span> Free Version';
+      note.textContent = 'Saved in local storage: Free Version.';
+      btn.className = 'btn btn-primary';
+      btn.textContent = 'Continue to Free';
     }
-  }
-
-  window.addEventListener('offline', () => setOfflineState(true));
-  window.addEventListener('online', () => checkConnectivity());
-  setInterval(() => { if (!navigator.onLine || offlinePopup.classList.contains('active')) checkConnectivity(); }, 4000);
-
-  function showScreen(name) {
-    Object.values(screens).forEach((s) => s.classList.remove('active'));
-    if (screens[name]) screens[name].classList.add('active');
-    if (name === 'main') maybeShowAlertPopup();
-  }
-
-  function normalizeImageUrl(url) {
-    const u = (url || '').trim();
-    if (!u) return '';
-    const driveMatch = u.match(/drive\.google\.com\/file\/d\/([^/]+)/i) || u.match(/[?&]id=([^&]+)/i);
-    if (u.includes('drive.google.com') && driveMatch) {
-      return `https://drive.google.com/uc?export=view&id=${encodeURIComponent(driveMatch[1])}`;
-    }
-    return u;
-  }
-
-  function toEmbedVideoUrl(url) {
-    const u = (url || '').trim();
-    if (!u) return '';
-    const ytMatch = u.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{6,})/);
-    if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
-    const archiveMatch = u.match(/archive\.org\/details\/([^/?#]+)/i);
-    if (archiveMatch) return `https://archive.org/embed/${encodeURIComponent(archiveMatch[1])}`;
-    const driveMatch = u.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
-    if (driveMatch) return `https://drive.google.com/file/d/${encodeURIComponent(driveMatch[1])}/preview`;
-    return u;
-  }
-
-  function isDirectVideo(url) {
-    return /\.(mp4|webm|ogg)(\?.*)?$/i.test((url || '').trim());
-  }
-
-  function sanitizeRichText(raw) {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(String(raw || ''), 'text/html');
-    const allowed = new Set(['H1','H2','H3','H4','H5','H6','B','I']);
-
-    function cleanNode(node) {
-      if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.nodeValue);
-      if (node.nodeType !== Node.ELEMENT_NODE) return document.createDocumentFragment();
-      const tag = node.tagName.toUpperCase();
-      const frag = document.createDocumentFragment();
-      if (allowed.has(tag)) {
-        const el = document.createElement(tag.toLowerCase());
-        for (const child of Array.from(node.childNodes)) el.appendChild(cleanNode(child));
-        frag.appendChild(el);
-      } else {
-        for (const child of Array.from(node.childNodes)) frag.appendChild(cleanNode(child));
-      }
-      return frag;
-    }
-
-    const out = document.createElement('div');
-    for (const child of Array.from(doc.body.childNodes)) out.appendChild(cleanNode(child));
-    return out;
-  }
-
-  function getVisibleNotifications() {
-    const deleted = readSet(LS_DELETED);
-    return allNotifications
-      .filter((n) => !deleted.has(n.id))
-      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  }
-
-  function updateBellBadge() {
-    const viewed = readSet(LS_VIEWED);
-    const unread = getVisibleNotifications().filter((n) => !viewed.has(n.id)).length;
-    bellBadge.textContent = String(unread);
-    bellBadge.classList.toggle('show', unread > 0);
-  }
-
-  function renderInbox() {
-    const list = getVisibleNotifications();
-    const viewed = readSet(LS_VIEWED);
-    inboxList.innerHTML = '';
-    if (!list.length) {
-      inboxList.innerHTML = '<p class="desc" style="margin:8px 0;">No notifications available.</p>';
-      return;
-    }
-    list.forEach((n) => {
-      const card = document.createElement('div');
-      card.className = 'notif-item';
-      const dateStr = n.createdAt ? new Date(n.createdAt).toLocaleString() : '';
-      const dotHtml = viewed.has(n.id) ? '' : '<span class="unread-dot" aria-label="Unread"></span>';
-      card.innerHTML = `
-        <div class="notif-item-top">
-          <div>
-            <p class="notif-item-title">${dotHtml}${escapeHtml(n.title || 'Untitled')}</p>
-            <div class="notif-item-meta">${escapeHtml(dateStr)}</div>
-          </div>
-        </div>
-        <div class="notif-actions">
-          <button class="btn btn-primary" type="button" data-action="view" data-id="${escapeAttr(n.id)}">View</button>
-          <button class="btn btn-danger" type="button" data-action="delete" data-id="${escapeAttr(n.id)}">Delete</button>
-        </div>
-      `;
-      inboxList.appendChild(card);
-    });
   }
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   }
-  function escapeAttr(s) { return escapeHtml(s); }
-
-  function recordUniqueView(notifId) {
-    const viewed = readSet(LS_VIEWED);
-    if (viewed.has(notifId)) return;
-    viewed.add(notifId);
-    saveSet(LS_VIEWED, viewed);
-    updateBellBadge();
-    db.ref(`analytics/${notifId}/totalViews`).transaction((cur) => (cur || 0) + 1).catch(() => {});
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
-  function flushDwellTime() {
-    if (!activeReaderId || !readerStartMs) return;
-    const sec = Math.min(3600, Math.max(1, Math.round((Date.now() - readerStartMs) / 1000)));
-    const notifId = activeReaderId;
-    activeReaderId = null;
-    readerStartMs = 0;
-    db.ref(`analytics/${notifId}/totalDurationSec`).transaction((cur) => (cur || 0) + sec).catch(() => {});
-    db.ref(`analytics/${notifId}/sessions`).push({ ts: Date.now(), durationSec: sec }).catch(() => {});
-  }
-
-  function openReader(notifId) {
-    const n = allNotifications.find((x) => x.id === notifId);
-    if (!n) return;
-    flushDwellTime();
-    activeReaderId = notifId;
-    readerStartMs = Date.now();
-    recordUniqueView(notifId);
-
-    document.getElementById('reader-title').textContent = n.title || 'Message';
-    document.getElementById('reader-meta').textContent = n.createdAt ? new Date(n.createdAt).toLocaleString() : '';
-
-    const container = document.getElementById('reader-content');
-    container.innerHTML = '';
-
-    const images = Array.isArray(n.imageUrls) ? n.imageUrls : (n.imageUrl ? [n.imageUrl] : []);
-    const videos = Array.isArray(n.videoUrls) ? n.videoUrls : (n.videoUrl ? [n.videoUrl] : []);
-    const mediaPos = n.mediaPosition === 'bottom' ? 'bottom' : 'top';
-
-    const mediaBlock = document.createElement('div');
-    mediaBlock.style.display = 'grid';
-    mediaBlock.style.gap = '10px';
-
-    images.map(normalizeImageUrl).filter(Boolean).forEach((src) => {
-      const img = document.createElement('img');
-      img.className = 'notif-media-img';
-      img.src = src;
-      img.alt = n.title || 'Notification image';
-      img.loading = 'lazy';
-      mediaBlock.appendChild(img);
-    });
-
-    videos.map((v) => (v || '').trim()).filter(Boolean).forEach((rawSrc) => {
-      if (isDirectVideo(rawSrc)) {
-        const vid = document.createElement('video');
-        vid.className = 'notif-media-video';
-        vid.src = rawSrc;
-        vid.controls = true;
-        vid.playsInline = true;
-        mediaBlock.appendChild(vid);
-      } else {
-        const iframe = document.createElement('iframe');
-        iframe.className = 'notif-media-video';
-        iframe.src = toEmbedVideoUrl(rawSrc);
-        iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
-        iframe.allowFullscreen = true;
-        mediaBlock.appendChild(iframe);
-      }
-    });
-
-    const bodyEl = document.createElement('div');
-    bodyEl.className = 'notif-body';
-    bodyEl.appendChild(sanitizeRichText(n.message || ''));
-
-    if (mediaPos === 'top') {
-      if (mediaBlock.children.length) container.appendChild(mediaBlock);
-      container.appendChild(bodyEl);
-    } else {
-      container.appendChild(bodyEl);
-      if (mediaBlock.children.length) container.appendChild(mediaBlock);
+  function setOffline(offline) { offlinePopup.classList.toggle('active', offline); }
+  async function checkOnline() {
+    if (!navigator.onLine) { setOffline(true); return false; }
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 3500);
+      await fetch(`${FREE_URL}?ping=${Date.now()}`, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(t);
+      setOffline(false);
+      return true;
+    } catch {
+      setOffline(true);
+      return false;
     }
+  }
+  window.addEventListener('offline', () => setOffline(true));
+  window.addEventListener('online', () => checkOnline());
 
-    modalInbox.classList.remove('active');
-    modalAlert.classList.remove('active');
-    modalReader.classList.add('active');
+  function showContinueScreen() {
+    screenLoader.classList.remove('active');
+    screenMain.classList.add('active');
+    renderTierUI();
+    if (!getTier()) modalTierChoice.classList.add('active');
   }
 
-  function deleteNotificationLocally(notifId) {
-    if (activeReaderId === notifId) flushDwellTime();
-    const deleted = readSet(LS_DELETED);
-    deleted.add(notifId);
-    saveSet(LS_DELETED, deleted);
-    modalReader.classList.remove('active');
-    renderInbox();
-    updateBellBadge();
-    toast('Message deleted from your device.');
+  function start10sBarsLoader() {
+    clearInterval(loaderTimer);
+    screenMain.classList.remove('active');
+    screenLoader.classList.add('active');
+    const totalMs = 10000;
+    const startMs = Date.now();
+    const tick = () => {
+      const elapsed = Date.now() - startMs;
+      const rem = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
+      barsCountdown.textContent = `${rem}s`;
+      const activeIdx = Math.min(9, Math.floor((Math.min(1, elapsed / totalMs)) * 10));
+      barSpans.forEach((sp, i) => {
+        sp.classList.remove('active', 'done');
+        if (i < activeIdx) sp.classList.add('done');
+        else if (i === activeIdx && elapsed < totalMs) sp.classList.add('active');
+      });
+      if (elapsed >= totalMs) {
+        clearInterval(loaderTimer);
+        barSpans.forEach((sp) => { sp.classList.remove('active'); sp.classList.add('done'); });
+        showContinueScreen();
+      }
+    };
+    tick();
+    loaderTimer = setInterval(tick, 100);
   }
 
-  function maybeShowAlertPopup() {
-    if (alertShownThisBoot || !screens.main.classList.contains('active')) return;
-    if (!alertQueue.length) return;
-    alertShownThisBoot = true;
-    const latest = alertQueue[0];
-    document.getElementById('alert-title').textContent = latest.title || 'New Message';
-    document.getElementById('alert-sub').textContent = 'A new notification was published. Tap View to read it or Cancel to leave it in your inbox.';
-    modalAlert.dataset.notifId = latest.id;
-    modalAlert.classList.add('active');
-  }
+  document.getElementById('btn-skip-loader').addEventListener('click', () => {
+    clearInterval(loaderTimer);
+    showContinueScreen();
+  });
 
+  document.getElementById('btn-continue').addEventListener('click', async () => {
+    const ok = await checkOnline();
+    if (!ok) return;
+    const tier = getTier() || 'free';
+    if (tier === 'premium') {
+      window.location.assign(PREMIUM_URL);
+      return;
+    }
+    const isAndroid = /Android/i.test(navigator.userAgent || '');
+    if (isAndroid) window.location.href = ANDROID_FREE_INTENT_URL;
+    else window.open(FREE_URL, '_blank', 'noopener,noreferrer');
+  });
+
+  document.getElementById('btn-choose-free').addEventListener('click', () => {
+    setTier('free');
+    modalTierChoice.classList.remove('active');
+    toast('Saved Free Version.');
+  });
+  document.getElementById('btn-choose-premium').addEventListener('click', () => {
+    setTier('premium');
+    modalTierChoice.classList.remove('active');
+    toast('Saved Premium Version.');
+  });
+  document.getElementById('btn-tier-close').addEventListener('click', () => {
+    if (!getTier()) setTier('free');
+    modalTierChoice.classList.remove('active');
+  });
+
+  document.getElementById('btn-open-settings').addEventListener('click', () => sheetSettings.classList.add('active'));
+  document.getElementById('btn-close-sheet').addEventListener('click', () => sheetSettings.classList.remove('active'));
+  sheetSettings.addEventListener('click', (e) => { if (e.target === sheetSettings) sheetSettings.classList.remove('active'); });
+  document.getElementById('btn-set-free').addEventListener('click', () => { setTier('free'); sheetSettings.classList.remove('active'); toast('Switched to Free Version.'); });
+  document.getElementById('btn-set-premium').addEventListener('click', () => { setTier('premium'); sheetSettings.classList.remove('active'); toast('Switched to Premium Version.'); });
+  document.getElementById('btn-replay').addEventListener('click', () => { sheetSettings.classList.remove('active'); start10sBarsLoader(); });
+
+  /* Notifications */
+  function readSet(k) { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch { return new Set(); } }
+  function saveSet(k, s) { try { localStorage.setItem(k, JSON.stringify(Array.from(s))); } catch {} }
+  function visibleNotifs() {
+    const del = readSet(LS_DELETED);
+    return allNotifications.filter((n) => !del.has(n.id)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+  function updateBadge() {
+    const viewed = readSet(LS_VIEWED);
+    const unread = visibleNotifs().filter((n) => !viewed.has(n.id)).length;
+    bellBadge.textContent = String(unread);
+    bellBadge.classList.toggle('show', unread > 0);
+  }
+  function renderInbox() {
+    const list = visibleNotifs();
+    const viewed = readSet(LS_VIEWED);
+    inboxList.innerHTML = list.length ? '' : '<p class="desc">No notifications.</p>';
+    list.forEach((n) => {
+      const card = document.createElement('div');
+      card.className = 'notif-item';
+      card.innerHTML = `
+        <p class="notif-item-title">${viewed.has(n.id) ? '' : '<span class="unread-dot"></span>'}${escapeHtml(n.title || 'Message')}</p>
+        <div class="notif-item-meta">${escapeHtml(n.createdAt ? new Date(n.createdAt).toLocaleString() : '')}</div>
+        <div class="notif-actions">
+          <button class="btn btn-primary" type="button" data-act="view" data-id="${escapeHtml(n.id)}">View</button>
+          <button class="btn btn-danger" type="button" data-act="del" data-id="${escapeHtml(n.id)}">Delete</button>
+        </div>
+      `;
+      inboxList.appendChild(card);
+    });
+  }
   db.ref('notifications').on('value', (snap) => {
     const val = snap.val() || {};
-    allNotifications = Object.entries(val).map(([id, item]) => ({ id, ...item }));
-    const deleted = readSet(LS_DELETED);
-    const alerted = readSet(LS_ALERTED);
-    alertQueue = getVisibleNotifications().filter((n) => !deleted.has(n.id) && !alerted.has(n.id));
-    updateBellBadge();
+    allNotifications = Object.entries(val).map(([id, v]) => ({ id, ...v }));
+    updateBadge();
     if (modalInbox.classList.contains('active')) renderInbox();
-    maybeShowAlertPopup();
   });
-
-  document.getElementById('btn-open-bell').addEventListener('click', () => {
-    renderInbox();
-    modalInbox.classList.add('active');
-  });
+  document.getElementById('btn-open-bell').addEventListener('click', () => { renderInbox(); modalInbox.classList.add('active'); });
   document.getElementById('btn-inbox-close').addEventListener('click', () => modalInbox.classList.remove('active'));
   inboxList.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-action]');
-    if (!btn) return;
-    const id = btn.dataset.id;
-    if (btn.dataset.action === 'view') openReader(id);
-    if (btn.dataset.action === 'delete') deleteNotificationLocally(id);
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    if (b.dataset.act === 'view') {
+      const n = allNotifications.find((x) => x.id === b.dataset.id);
+      if (!n) return;
+      activeReaderId = n.id;
+      const v = readSet(LS_VIEWED); v.add(n.id); saveSet(LS_VIEWED, v); updateBadge();
+      document.getElementById('reader-title').textContent = n.title || 'Message';
+      document.getElementById('reader-meta').textContent = n.createdAt ? new Date(n.createdAt).toLocaleString() : '';
+      document.getElementById('reader-content').textContent = n.message || '';
+      modalInbox.classList.remove('active');
+      modalReader.classList.add('active');
+    } else if (b.dataset.act === 'del') {
+      const d = readSet(LS_DELETED); d.add(b.dataset.id); saveSet(LS_DELETED, d);
+      renderInbox(); updateBadge();
+    }
   });
-
-  function dismissAlert() {
-    const id = modalAlert.dataset.notifId;
-    if (id) { const s = readSet(LS_ALERTED); s.add(id); saveSet(LS_ALERTED, s); }
-    modalAlert.classList.remove('active');
-  }
-  document.getElementById('btn-alert-cancel').addEventListener('click', dismissAlert);
-  document.getElementById('btn-alert-close').addEventListener('click', dismissAlert);
-  document.getElementById('btn-alert-view').addEventListener('click', () => {
-    const id = modalAlert.dataset.notifId;
-    if (id) { const s = readSet(LS_ALERTED); s.add(id); saveSet(LS_ALERTED, s); openReader(id); }
-  });
-
-  document.getElementById('btn-reader-close').addEventListener('click', () => { flushDwellTime(); modalReader.classList.remove('active'); });
-  document.getElementById('btn-reader-done').addEventListener('click', () => { flushDwellTime(); modalReader.classList.remove('active'); });
+  document.getElementById('btn-reader-close').addEventListener('click', () => modalReader.classList.remove('active'));
+  document.getElementById('btn-reader-done').addEventListener('click', () => modalReader.classList.remove('active'));
   document.getElementById('btn-reader-delete').addEventListener('click', () => {
-    if (activeReaderId) deleteNotificationLocally(activeReaderId);
+    if (!activeReaderId) return;
+    const d = readSet(LS_DELETED); d.add(activeReaderId); saveSet(LS_DELETED, d);
+    modalReader.classList.remove('active');
+    renderInbox(); updateBadge();
   });
 
-  /* Folding Note */
-  foldToggle.addEventListener('click', () => {
-    const isOpen = foldCard.classList.toggle('open');
-    foldToggle.setAttribute('aria-expanded', String(isOpen));
-    vibrate(10);
-  });
-
-  /* Intro */
-  let introTimer = null, introDone = false;
-  function endIntro() {
-    if (introDone) return;
-    introDone = true; clearInterval(introTimer);
-    introBar.style.width = '100%';
-    showScreen('main');
-  }
-  function startFromBeginning() {
-    resetScan(false);
-    foldCard.classList.remove('open');
-    foldToggle.setAttribute('aria-expanded', 'false');
-    alertShownThisBoot = false;
-    introDone = false; clearInterval(introTimer);
-    introBar.style.width = '0%';
-    showScreen('intro');
-    const ms = 2200;
-    const start = Date.now();
-    introTimer = setInterval(() => {
-      const p = Math.min(100, ((Date.now() - start) / ms) * 100);
-      introBar.style.width = p + '%';
-      if (p >= 100) endIntro();
-    }, 60);
-  }
-  skipBtn.addEventListener('click', endIntro);
-
-  /* Fingerprint Scan (No External Site Launch) */
-  const STAGES = [
-    { at: 0, text: 'Initializing Kasuu security.' },
-    { at: 20, text: 'Checking device readiness.' },
-    { at: 40, text: 'Establishing secure session.' },
-    { at: 60, text: 'Preparing business environment.' },
-    { at: 80, text: 'Verifying application integrity.' },
-    { at: 100, text: 'Opening Kasuu...' }
-  ];
-  const CIRC = 2 * Math.PI * 77;
-  fpRing.style.strokeDasharray = String(CIRC);
-  fpRing.style.strokeDashoffset = String(CIRC);
-
-  let pct = 0, holding = false, completed = false, scanLoop = null;
-
-  function resetScan(showWarning) {
-    clearInterval(scanLoop);
-    holding = false; completed = false; pct = 0;
-    fpBtn.classList.remove('holding');
-    fpRing.style.strokeDashoffset = String(CIRC);
-    fpPct.textContent = '0%';
-    fpStatus.textContent = 'Hold sensor to scan &amp; open';
-    fpWarning.classList.toggle('show', Boolean(showWarning));
-  }
-
-  function startHold(e) {
-    if (completed || !isOnline) return;
-    e.preventDefault();
-    holding = true;
-    fpWarning.classList.remove('show');
-    fpBtn.classList.add('holding');
-    vibrate(14);
-    clearInterval(scanLoop);
-    scanLoop = setInterval(async () => {
-      if (!holding || completed) return;
-      pct = Math.min(100, pct + 2);
-      fpRing.style.strokeDashoffset = String(CIRC - (pct / 100) * CIRC);
-      fpPct.textContent = pct + '%';
-      let msg = STAGES[0].text;
-      for (const s of STAGES) if (pct >= s.at) msg = s.text;
-      fpStatus.textContent = msg;
-      if (pct % 20 === 0 && pct < 100) vibrate(12);
-      if (pct >= 100) {
-        completed = true; holding = false; clearInterval(scanLoop);
-        fpBtn.classList.remove('holding');
-        vibrate([25, 45, 35]);
-        const ok = await checkConnectivity();
-        if (!ok) { resetScan(false); return; }
-        toast('Opening Kasuu...');
-        window.location.assign(KASUU_URL);
-      }
-    }, 55);
-  }
-
-  function releaseHold() {
-    if (completed) return;
-    const wasScanning = holding || (pct > 0 && pct < 100);
-    holding = false; clearInterval(scanLoop);
-    fpBtn.classList.remove('holding');
-    if (wasScanning) { vibrate([20, 30, 20]); resetScan(true); }
-  }
-
-  fpBtn.addEventListener('pointerdown', startHold);
-  window.addEventListener('pointerup', releaseHold);
-  window.addEventListener('pointercancel', releaseHold);
-  fpBtn.addEventListener('contextmenu', (e) => e.preventDefault());
-
-  /* Back guard & lifecycle */
-  window.history.replaceState({ kasuuGuard: true }, '');
-  window.history.pushState({ kasuuTop: true }, '');
-  window.addEventListener('popstate', () => {
-    if (modalReader.classList.contains('active')) { flushDwellTime(); modalReader.classList.remove('active'); }
-    else if (modalInbox.classList.contains('active')) modalInbox.classList.remove('active');
-    else if (modalAlert.classList.contains('active')) modalAlert.classList.remove('active');
-    else if (sheet.classList.contains('active')) sheet.classList.remove('active');
-    else { try { window.close(); } catch {} toast('Use your browser tab close button to exit.'); }
-    window.history.pushState({ kasuuTop: true }, '');
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) flushDwellTime();
-    else checkConnectivity();
-  });
-  window.addEventListener('pagehide', flushDwellTime);
-
-  /* Settings */
-  function closeSheet() { sheet.classList.remove('active'); }
-  document.getElementById('btn-open-settings').addEventListener('click', () => sheet.classList.add('active'));
-  document.getElementById('btn-close-sheet').addEventListener('click', closeSheet);
-  sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
-  document.getElementById('btn-replay').addEventListener('click', () => { closeSheet(); startFromBeginning(); });
-
-  startFromBeginning();
-  checkConnectivity();
+  renderTierUI();
+  start10sBarsLoader();
+  checkOnline();
 })();
 </script>
 </body>
